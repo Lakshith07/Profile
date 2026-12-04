@@ -10,7 +10,8 @@ on:
     paths:
       - today.py
       - make_ascii.py
-      - photo.png
+      - light_mode.svg
+      - dark_mode.svg
       - .github/workflows/build.yaml
 
 jobs:
@@ -21,16 +22,19 @@ jobs:
       contents: write
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - run: pip install -r requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
-    - name: Generate ASCII Profile
-  run: python make_ascii.py
+      - name: Generate ASCII Profile
+        run: python make_ascii.py
 
       - name: Refresh GitHub Stats
         env:
@@ -43,6 +47,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add light_mode.svg dark_mode.svg
           git diff --cached --quiet || git commit -m "Update profile"
           git push
