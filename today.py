@@ -312,14 +312,20 @@ def stars_counter(data):
     total_stars = 0
 
     for item in data:
-        if not item or not item.get('node'):
+        if not item:
             continue
 
-        repo = item['node']
+        repo = item.get('node')
+
+        if not isinstance(repo, dict):
+            continue
+
         stargazers = repo.get('stargazers')
 
-        if isinstance(stargazers, dict):
-            total_stars += stargazers.get('totalCount', 0)
+        if not isinstance(stargazers, dict):
+            continue
+
+        total_stars += stargazers.get('totalCount', 0)
 
     return total_stars
 
