@@ -309,11 +309,21 @@ def force_close_file(data, cache_comment):
 
 
 def stars_counter(data):
-    """
-    Count total stars in repositories owned by me
-    """
     total_stars = 0
-    for node in data: total_stars += node['node']['stargazers']['totalCount']
+
+    for node in data:
+        repo = node.get('node')
+
+        if repo is None:
+            continue
+
+        stargazers = repo.get('stargazers')
+
+        if stargazers is None:
+            continue
+
+        total_stars += stargazers.get('totalCount', 0)
+
     return total_stars
 
 
