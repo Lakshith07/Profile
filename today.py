@@ -311,18 +311,15 @@ def force_close_file(data, cache_comment):
 def stars_counter(data):
     total_stars = 0
 
-    for node in data:
-        repo = node.get('node')
-
-        if repo is None:
+    for item in data:
+        if not item or not item.get('node'):
             continue
 
+        repo = item['node']
         stargazers = repo.get('stargazers')
 
-        if stargazers is None:
-            continue
-
-        total_stars += stargazers.get('totalCount', 0)
+        if isinstance(stargazers, dict):
+            total_stars += stargazers.get('totalCount', 0)
 
     return total_stars
 
