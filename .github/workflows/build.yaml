@@ -29,8 +29,8 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Generate ASCII Profile
-        run: python make_ascii.py photo.png
+    - name: Generate ASCII Profile
+  run: python make_ascii.py
 
       - name: Refresh GitHub Stats
         env:
