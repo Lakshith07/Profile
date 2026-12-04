@@ -5,7 +5,10 @@ on:
   workflow_dispatch:           # manual "Run workflow" button
   push:
     branches: [main]
-    paths: [today.py]
+    paths:
+  - today.py
+  - make_ascii.py
+  - photo.png
 
 jobs:
   update:
