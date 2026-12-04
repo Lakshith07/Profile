@@ -21,19 +21,24 @@ from scipy.ndimage import gaussian_filter
 # ----------------------------------------------------------------------------
 # 1. YOUR DETAILS  (edit these)
 # ----------------------------------------------------------------------------
+
 PROFILE = {
-    "handle": "Lakshith07@github",
+    "handle": "Lakshith07",
     "os": "Windows 11, Android, Linux",
-    "host": "Vishnu Institute of technology",
-    "kernel": "BTech[Cse]",
-    "ide": "VSCode",
-    "lang_prog": "Python, Java, JavaScript, C",
-    "lang_comp": "HTML, CSS, JSON",
+    "host": "Vishnu Institute of Technology",
+    "kernel": "B.Tech CSE",
+    "ide": "VS Code",
+
+    "lang_prog": "Java, Python, JavaScript, C",
+    "lang_comp": "HTML, CSS, SQL, JSON",
     "lang_real": "English, Telugu, Hindi",
-    "hobby_soft": "Open Source, Web Dev",
-    "hobby_hard": "VibeCoding, Drawing",
+
+    "hobby_soft": "Web Development, AI, Open Source",
+    "hobby_hard": "Building Projects, Problem Solving",
+
     "email_personal": "bezawadalakshith05@gmail.com",
     "email_work": "24pa1a0532@vishnu.edu.in",
+
     "linkedin": "bezawada-lakshith",
     "discord": "bezawadalakshith_04818",
 }
