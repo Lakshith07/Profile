@@ -12,6 +12,7 @@ brightness ramp).
 """
 import sys
 from xml.sax.saxutils import escape
+import xml.etree.ElementTree as ET
 
 import cv2
 import numpy as np
