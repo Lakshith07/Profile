@@ -1,36 +1,48 @@
+
 name: Update profile stats
+
 on:
   schedule:
-    - cron: '0 */4 * * *'      # every 4 hours
-  workflow_dispatch:           # manual "Run workflow" button
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
-  - today.py
-  - make_ascii.py
-  - photo.png
+      - today.py
+      - make_ascii.py
+      - photo.png
+      - .github/workflows/build.yaml
 
 jobs:
   update:
     runs-on: ubuntu-latest
+
     permissions:
       contents: write
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
       - run: pip install -r requirements.txt
-      - name: Refresh SVG stats
+
+      - name: Generate ASCII Profile
+        run: python make_ascii.py photo.png
+
+      - name: Refresh GitHub Stats
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
           USER_NAME: ${{ secrets.USER_NAME }}
-          BIRTHDAY: ${{ secrets.BIRTHDAY }}      # YYYY-MM-DD
+          BIRTHDAY: ${{ secrets.BIRTHDAY }}
         run: python today.py
+
       - name: Commit changes
         run: |
-          git config user.name  "github-actions[bot]"
+          git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Update profile stats"
+          git diff --cached --quiet || git commit -m "Update profile"
           git push
