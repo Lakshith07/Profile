@@ -266,16 +266,35 @@ def preview_png(rows, theme, path):
     img.save(path)
 
 
+
 if __name__ == "__main__":
-    photo = sys.argv[1] if len(sys.argv) > 1 else "photo.png"
-    rgb, subject = load_subject(photo)
-    L = tone_map(rgb, subject)
-    chars, bank = glyph_bank()
+    SVG_NS = "{http://www.w3.org/2000/svg}"
 
     for theme in ("light", "dark"):
-        ink = (1 - L) if theme == "light" else L        # ink = what gets drawn
-        ink = ink * (subject > 0.5)
-        rows = to_ascii(ink, subject, chars, bank)
-        open(f"{theme}_mode.svg", "w", encoding="utf-8").write(build_svg(theme, rows))
-        preview_png(rows, theme, f"preview_{theme}.png")
-        print("wrote", f"{theme}_mode.svg")
+        source_file = f"{theme}_mode.svg"
+
+        # Read the existing ASCII portrait from the SVG
+        tree = ET.parse(source_file)
+        root = tree.getroot()
+
+        ascii_element = root.find(
+            f".//{SVG_NS}text[@class='ascii']"
+        )
+
+        if ascii_element is None:
+            raise ValueError(
+                f"ASCII portrait not found in {source_file}"
+            )
+
+        rows = [
+            span.text or ""
+            for span in ascii_element.findall(f"{SVG_NS}tspan")
+        ]
+
+        # Rebuild SVG with updated PROFILE details
+        output = build_svg(theme, rows)
+
+        with open(source_file, "w", encoding="utf-8") as f:
+            f.write(output)
+
+        print(f"Updated {source_file} successfully")
